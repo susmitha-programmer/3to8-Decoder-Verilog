@@ -1,0 +1,53 @@
+# 3:8 Decoder | Verilog HDL
+
+## Overview
+
+As part of my digital design practice, I implemented a 3:8 Decoder using Verilog HDL. The design takes three input bits and activates one of eight output lines based on the input combination.
+
+I developed the RTL design using a case statement and created a testbench to check all eight possible input combinations. The design was simulated using Icarus Verilog on EDA Playground, and the output waveforms were observed using EPWave.
+
+## Design Specifications
+- **Design:** 3:8 Decoder
+- **Inputs:** A, B, C
+- **Outputs:** Y0 to Y7
+- **Design Type:** Combinational Logic
+- **HDL:** Verilog
+- **Simulation Tool:** Icarus Verilog
+- **Platform:** EDA Playground
+- **Waveform Viewer:** EPWave
+## Truth Table
+
+| A | B | C | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## Logic Equations
+
+The output equations used in the design are:
+
+- Y0 = A' · B' · C'
+- Y1 = A' · B' · C
+- Y2 = A' · B · C'
+- Y3 = A' · B · C
+- Y4 = A · B' · C'
+- Y5 = A · B' · C
+- Y6 = A · B · C'
+- Y7 = A · B · C
+
+For every valid input combination, only one output is HIGH.
+
+## Simulation and Verification
+
+I tested all eight possible input combinations to verify the decoder's functionality.
+
+The testbench checks:
+- A = 0, B = 0, C = 0
+- A = 0, B = 0, C = 1
+- A = 0, B
